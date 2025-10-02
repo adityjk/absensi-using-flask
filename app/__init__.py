@@ -18,7 +18,8 @@ def create_app():
     bcrypt.init_app(app)
     jwt.init_app(app)
     
-    from .routes import auth_bp
+    from .routes import auth_bp, attendance_bp
     app.register_blueprint(auth_bp, url_prefix='/api/auth')
+    app.register_blueprint(attendance_bp, url_prefix='/api/attendance')
     
     return app

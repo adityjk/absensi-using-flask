@@ -10,6 +10,7 @@ class Employee(db.Model):
     password_hash = db.Column(db.String(120))
     is_active = db.Column(db.Boolean, default=True)
     attendance_record = db.relationship('AttendanceRecord', backref='employee', lazy=True)
+    role = db.Column(db.String(50), nullable=False, server_default='employee')
     
 class AttendanceRecord(db.Model):
     id = db.Column(db.Integer, primary_key=True)
